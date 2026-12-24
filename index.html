@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belize Learning Hub | Learning for every child</title>
+<meta name="description" content="Belize Learning Hub: curriculum-based digital learning for Belizean primary schools. Guided lessons with Buddy the Tutor and a 3D world to explore. In development.">
+<meta name="theme-color" content="#e6f8fb">
+<link rel="canonical" href="https://daltonramirez-del.github.io/belize-learning-hub-site/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Belize Learning Hub">
+<meta property="og:title" content="Belize Learning Hub">
+<meta property="og:description" content="Learning for every child in Belize. Guided lessons with Buddy the Tutor and a 3D world to explore.">
+<meta property="og:url" content="https://daltonramirez-del.github.io/belize-learning-hub-site/">
+<meta property="og:image" content="https://daltonramirez-del.github.io/belize-learning-hub-site/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A swimmer on the reef while small yellow fish spell the word Belize">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23067aa6'/%3E%3Cpath d='M12 32c7-13 23-14 32-3l9-8c-2 7-2 15 0 22l-9-8c-9 11-25 10-32-3z' fill='%23ffc93c'/%3E%3Ccircle cx='22' cy='30' r='2.6' fill='%23062f47'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/baloo2-extrabold.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"Baloo 2";src:url(assets/fonts/baloo2-extrabold.woff) format("woff");font-weight:800;font-display:swap}
+@font-face{font-family:Lexend;src:url(assets/fonts/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --ink:#062f47; --text:#29536a; --deep:#053d5c; --sea:#067aa6; --lagoon:#1fb0c9; --shallow:#bfecf2; --foam:#e6f8fb; --white:#fff; --fish:#ffc93c;
+  --wrap:1240px; --gut:clamp(20px,4vw,48px); --gap:clamp(56px,7vw,100px);
+  --ease:cubic-bezier(.2,.75,.25,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 clamp(17px,1.05vw + 4px,19px)/1.6 Lexend,system-ui,sans-serif;color:var(--text);background:var(--white);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:"Baloo 2",Lexend,system-ui,sans-serif;font-weight:800;color:var(--ink);margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,5.4vw,80px);line-height:.98;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4vw,56px);line-height:1.04;letter-spacing:-.01em}
+h3{font-size:clamp(22px,1.8vw,26px);line-height:1.2}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.lead{font-size:1.1em;max-width:34em}
+:focus-visible{outline:3px solid var(--fish);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;z-index:50}
+.skip:focus{top:12px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;transition:box-shadow .3s}
+header.stuck{box-shadow:0 1px 0 #cfe9ef}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand{font:800 clamp(20px,2vw,25px)/1 "Baloo 2",sans-serif;color:var(--deep);text-decoration:none;display:flex;align-items:center;gap:10px;padding:10px 0;white-space:nowrap}
+.brand svg{width:34px;height:auto;flex:none}
+.links{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
+.links a:not(.btn){text-decoration:none;color:var(--ink);padding:12px 0;background:linear-gradient(var(--lagoon),var(--lagoon)) 0 calc(100% - 8px)/0 3px no-repeat;transition:background-size .3s var(--ease)}
+.links a:not(.btn):hover{background-size:100% 3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 26px;border-radius:999px;border:0;font:600 1em/1.2 Lexend,sans-serif;text-decoration:none;cursor:pointer;background:var(--sea);color:#fff;transition:transform .25s var(--ease),background-color .25s}
+.btn:hover{background:var(--deep);transform:translateY(-2px)}
+.btn:active{transform:none}
+.btn.quiet{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 2px #9bd6e2}
+.btn.quiet:hover{background:var(--foam)}
+nav .btn{min-height:46px;padding:10px 22px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(#fff,var(--foam) 45%,var(--shallow));padding:clamp(28px,4vw,64px) 0 clamp(120px,15vw,210px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,64px);align-items:center;position:relative;z-index:2}
+.hero .lead{margin:22px 0 32px}
+.acts{display:flex;flex-wrap:wrap;gap:14px}
+.status{margin-top:26px;font-size:.88em;display:flex;align-items:center;gap:10px;color:var(--deep)}
+.status i{width:11px;height:11px;border-radius:50%;background:var(--sea);flex:none;position:relative}
+.status i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--sea);animation:ping 2.6s ease-out infinite}
+figure{margin:0}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:none;border-radius:clamp(14px,1.6vw,22px);cursor:zoom-in;font:inherit;text-align:left}
+.shot img{width:100%;border-radius:inherit;border:clamp(4px,.55vw,8px) solid #fff;box-shadow:0 24px 60px -18px rgba(4,71,104,.42)}
+figcaption{font-size:.84em;margin-top:14px}
+.hero figure{animation:bob 9s ease-in-out infinite}
+.hero figure:hover,.hero figure:focus-within{animation-play-state:paused}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:clamp(100px,13vw,190px);z-index:1;pointer-events:none}
+.waves svg{position:absolute;left:0;bottom:0;width:200%;height:100%;animation:drift 26s linear infinite}
+.waves svg:nth-child(2){animation-duration:18s;animation-direction:reverse}
+.waves svg:nth-child(3){animation-duration:13s}
+
+/* buddy */
+.buddy{padding:clamp(48px,6vw,84px) 0 var(--gap)}
+.buddy .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,4.5vw,72px);align-items:center}
+.frame{position:relative}
+.frame .shot img{border-color:var(--foam)}
+.ring{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border:4px solid var(--sea);border-radius:16px;box-shadow:0 0 0 4px #fff,0 0 0 9px rgba(31,176,201,.35);pointer-events:none;transition:left .7s var(--ease),top .7s var(--ease),width .7s var(--ease),height .7s var(--ease);display:none}
+.js .ring{display:block}
+.inner{position:absolute;inset:clamp(4px,.55vw,8px);pointer-events:none}
+.steps{list-style:none;margin:28px 0 0;padding:0}
+.steps button{display:block;width:100%;text-align:left;background:none;border:0;border-top:2px solid #d5eef3;padding:16px 0;font:inherit;color:var(--text);cursor:pointer;position:relative}
+.steps button::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--sea);transform:scaleX(0);transform-origin:left}
+.steps b{display:block;font-weight:600;color:var(--ink);transition:color .3s}
+.steps [aria-pressed=true] b{color:var(--sea)}
+.steps [aria-pressed=true]::before{transform:none}
+.steps.auto [aria-pressed=true]::before{animation:fill 4.2s linear}
+
+/* discover */
+.reef{position:relative;color:#d8f3f8;background:linear-gradient(#0d93b5,#067099 26%,#05496d 68%,#043451);padding:clamp(120px,15vw,210px) 0 calc(var(--gap) + 40px);overflow:hidden}
+.reef h2{color:#fff}
+.reef .waves{bottom:auto;top:-1px;transform:scaleY(-1)}
+.reef .waves.low{top:auto;bottom:-1px;transform:none;height:clamp(50px,6vw,90px)}
+.rays{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(104deg,transparent 18%,rgba(255,255,255,.13) 21%,transparent 27%),
+  linear-gradient(98deg,transparent 41%,rgba(255,255,255,.1) 45%,transparent 50%),
+  linear-gradient(91deg,transparent 66%,rgba(255,255,255,.11) 69%,transparent 75%);
+  -webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%);animation:sway 12s ease-in-out infinite alternate}
+.reef .wrap{position:relative}
+#fish{display:block;width:100vw;margin-inline:calc(50% - 50vw);height:clamp(120px,21vw,290px);touch-action:pan-y}
+.reefhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,5vw,80px);align-items:end;margin:clamp(20px,3vw,40px) 0 clamp(32px,4vw,52px)}
+.reef .shot img{border-color:rgba(255,255,255,.94);box-shadow:0 30px 70px -20px rgba(0,20,35,.7)}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.1);animation:rise linear infinite;pointer-events:none}
+
+/* people */
+.people{padding:var(--gap) 0}
+.people ul{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,48px) clamp(32px,5vw,80px)}
+.people li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,2vw,28px);align-items:center}
+.people img{width:clamp(88px,9vw,124px);aspect-ratio:1;border-radius:50%;border:5px solid var(--foam);box-shadow:0 0 0 3px var(--lagoon);transition:transform .5s var(--ease)}
+.people li:hover img{transform:scale(1.05) rotate(-2deg)}
+.people h3{margin-bottom:4px}
+.soon{font:500 .62em/1 Lexend,sans-serif;color:var(--sea);margin-left:8px;white-space:nowrap}
+
+/* vision */
+.vision{background:var(--foam);padding:var(--gap) 0}
+.vision .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,5vw,80px);align-items:start}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) clamp(48px,8vw,120px) minmax(0,1fr) clamp(48px,8vw,120px) minmax(0,1fr);align-items:center;margin:clamp(36px,5vw,64px) 0 clamp(28px,3vw,40px)}
+.node{background:#fff;border-radius:22px;padding:clamp(20px,2.2vw,30px);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.node.mid{background:var(--deep);color:#d8f3f8}
+.node.mid h3{color:#fff}
+.node p{font-size:.94em;margin-top:6px}
+.pipe{height:6px;background:radial-gradient(circle,var(--sea) 0 3px,transparent 3.4px) 0 50%/20px 6px repeat-x;animation:flow 1.1s linear infinite}
+.note{border-left:4px solid var(--sea);padding-left:18px;color:var(--ink);max-width:44em}
+
+/* founder */
+.founder{padding:var(--gap) 0}
+.founder .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(32px,5vw,80px);align-items:center}
+.founder h2+p{margin-top:16px}
+.mail p{margin-bottom:12px}
+.addr{font:800 clamp(21px,2.35vw,33px)/1.2 "Baloo 2",sans-serif;color:var(--sea);overflow-wrap:anywhere;display:inline-block;margin-bottom:22px;text-decoration-thickness:2px;text-underline-offset:5px}
+#copied{min-height:1.6em;font-size:.88em;margin-top:12px;color:var(--deep)}
+
+footer{background:var(--deep);color:#d8f3f8;font-size:.88em}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;padding-block:30px}
+footer strong{color:#fff;font-weight:600}
+
+/* large picture */
+dialog{border:0;padding:0;background:none;max-width:100vw;max-height:100vh;width:100vw;height:100vh;height:100dvh;margin:0}
+dialog::backdrop{background:rgba(3,35,54,.93)}
+dialog[open]{display:grid;place-items:center;animation:fade .3s}
+dialog .pan{max-width:100vw;max-height:100%;overflow:auto;padding:16px}
+dialog img{max-width:none;width:min(94vw,1366px);border-radius:12px;margin:auto}
+dialog .btn{position:fixed;right:16px;top:16px;background:#fff;color:var(--deep)}
+
+/* entrances: only when scripts run */
+.js .rv{opacity:0;transform:translateY(34px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .8s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.js .hero h1 span{display:inline-block;opacity:0;transform:translateY(.5em);animation:up .8s var(--ease) forwards;animation-delay:calc(var(--i)*80ms + .1s)}
+
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes drift{to{transform:translateX(-50%)}}
+@keyframes ping{70%,100%{transform:scale(2.6);opacity:0}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
+@keyframes sway{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+@keyframes flow{to{background-position:20px 50%}}
+@keyframes flowdown{to{background-position:50% 20px}}
+@keyframes rise{to{transform:translate(24px,calc(-1*var(--rise)));opacity:0}}
+
+@media(max-width:900px){
+  .hero .wrap,.buddy .wrap,.reefhead,.vision .top,.founder .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero h1{max-width:9.5em}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .pipe{width:6px;height:52px;justify-self:center;background:radial-gradient(circle,var(--sea) 0 3px,transparent 3.4px) 50% 0/6px 20px repeat-y;animation-name:flowdown}
+}
+@media(max-width:640px){
+  .links a:not(.btn){display:none}
+  .people ul{grid-template-columns:minmax(0,1fr)}
+  .acts .btn{flex:1 1 100%}
+  .ring{border-width:3px;border-radius:9px;box-shadow:0 0 0 2px #fff,0 0 0 5px rgba(31,176,201,.35)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv,.js .hero h1 span{opacity:1;transform:none}
+  .bubble{display:none}
+}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header id="top">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="#top"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M3 16C11 2 28 1 37 12l9-8c-2 8-2 16 0 24l-9-8C28 31 11 30 3 16z" fill="#1fb0c9"/><circle cx="14" cy="14" r="2.6" fill="#fff"/></svg>Belize Learning Hub</a>
+    <div class="links"><a href="#explore">The app</a><a href="#vision">Our vision</a><a class="btn" href="#contact">Contact</a></div>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 aria-label="Learning for every child in Belize."><span aria-hidden="true" style="--i:0">Learning</span> <span aria-hidden="true" style="--i:1">for</span> <span aria-hidden="true" style="--i:2">every</span> <span aria-hidden="true" style="--i:3">child</span> <span aria-hidden="true" style="--i:4">in</span> <span aria-hidden="true" style="--i:5">Belize.</span></h1>
+      <p class="lead rv" style="--d:.35s">One educational app bringing the Belize primary school curriculum to life through guided lessons, interactive activities and immersive exploration.</p>
+      <div class="acts rv" style="--d:.45s"><a class="btn" href="#explore">See the app</a><a class="btn quiet" href="#contact">Contact the founder</a></div>
+      <p class="status rv" style="--d:.55s"><i></i>Built for Belize. Currently in development.</p>
+    </div>
+    <div class="rv" style="--d:.2s">
+      <figure>
+        <button class="shot" type="button" data-full="assets/welcome.jpg" aria-label="Enlarge the welcome screen">
+          <picture><source type="image/webp" srcset="assets/welcome-800.webp 800w, assets/welcome.webp 1400w" sizes="(max-width:900px) 94vw, 700px"><img src="assets/welcome.jpg" width="1400" height="791" alt="The Belize Learning Hub welcome screen asks who is joining today: student, teacher, parent or principal" fetchpriority="high"></picture>
+        </button>
+        <figcaption>The app's welcome screen, December 2026.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="#8bdbe6" d="M0 90C200 30 400 30 600 90S1000 150 1200 90 1600 30 1800 90 2200 150 2400 90V200H0z"/></svg>
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="#4cc3d5" opacity=".75" d="M0 120C150 80 450 160 600 120S1050 80 1200 120 1650 160 1800 120 2250 80 2400 120V200H0z"/></svg>
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="#fff" d="M0 155C200 125 400 125 600 155S1000 185 1200 155 1600 125 1800 155 2200 185 2400 155V200H0z"/></svg>
+  </div>
+</section>
+
+<section class="buddy" id="explore">
+  <div class="wrap">
+    <figure class="rv">
+      <div class="frame">
+        <button class="shot" type="button" data-full="assets/buddy.jpg" aria-label="Enlarge the lesson with Buddy">
+          <picture><source type="image/webp" srcset="assets/buddy-800.webp 800w, assets/buddy.webp 1366w" sizes="(max-width:900px) 94vw, 680px"><img src="assets/buddy.jpg" width="1366" height="768" loading="lazy" alt="Buddy, a friendly jaguar, helps a child compare 472 and 427 using crates, bags and single oranges"></picture>
+        </button>
+        <div class="inner"><div class="ring" id="ring" style="--x:0%;--y:17%;--w:30%;--h:36%"></div></div>
+      </div>
+      <figcaption>A lesson on comparing numbers, set in an orange harvest.</figcaption>
+    </figure>
+    <div class="rv" style="--d:.12s">
+      <h2>Meet Buddy the Tutor</h2>
+      <p style="margin-top:14px">Step-by-step, curriculum-based lessons that help children build confidence.</p>
+      <ol class="steps" id="steps">
+        <li><button type="button" aria-pressed="true" data-r="0 16.7 29.9 36.3"><b>Hear from Buddy</b>One short instruction at a time.</button></li>
+        <li><button type="button" aria-pressed="false" data-r="30.2 10.2 69 64.6"><b>See the idea</b>Crates, bags and oranges show hundreds, tens and ones.</button></li>
+        <li><button type="button" aria-pressed="false" data-r="29.9 88.8 69.4 10.2"><b>Do it yourself</b>The child pairs the bags to compare the tens.</button></li>
+        <li><button type="button" aria-pressed="false" data-r="0 9.4 29.9 8"><b>Ask for a hint</b>Help is one tap away.</button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="reef" id="discover">
+  <div class="waves" aria-hidden="true">
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="#8bdbe6" d="M0 110C200 50 400 50 600 110S1000 170 1200 110 1600 50 1800 110 2200 170 2400 110V200H0z"/></svg>
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="#c9f0f5" d="M0 130C150 90 450 170 600 130S1050 90 1200 130 1650 170 1800 130 2250 90 2400 130V200H0z"/></svg>
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="#fff" d="M0 155C200 125 400 125 600 155S1000 185 1200 155 1600 125 1800 155 2200 185 2400 155V200H0z"/></svg>
+  </div>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap">
+    <canvas id="fish" role="img" aria-label="Small yellow fish swim together and spell the word Belize"></canvas>
+    <div class="reefhead">
+      <h2 class="rv">Discover Belize in 3D</h2>
+      <p class="lead rv" style="--d:.1s">An interactive 3D world for Standards 3 to 6 that brings Belize's natural environment closer to students. On the reef, the fish really do this.</p>
+    </div>
+    <figure class="rv">
+      <button class="shot" type="button" data-full="assets/discover-belize.jpg" aria-label="Enlarge the reef picture">
+        <picture><source type="image/webp" srcset="assets/discover-belize-800.webp 800w, assets/discover-belize.webp 1280w" sizes="(max-width:1240px) 94vw, 1144px"><img src="assets/discover-belize.jpg" width="1280" height="720" loading="lazy" alt="A student swims over a bright sandy sea floor toward yellow fish that spell the word Belize"></picture>
+      </button>
+      <figcaption>The reef in Discover Belize, December 2026.</figcaption>
+    </figure>
+  </div>
+  <div class="waves low" aria-hidden="true">
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="#1f7f9f" d="M0 110C200 50 400 50 600 110S1000 170 1200 110 1600 50 1800 110 2200 170 2400 110V200H0z"/></svg>
+    <svg viewBox="0 0 2400 200" preserveAspectRatio="none"><path fill="#fff" d="M0 140C200 100 400 100 600 140S1000 180 1200 140 1600 100 1800 140 2200 180 2400 140V200H0z"/></svg>
+  </div>
+</section>
+
+<section class="people">
+  <div class="wrap">
+    <h2 class="rv">One app for the whole school community</h2>
+    <ul>
+      <li class="rv"><img src="assets/student.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Students</h3><p>Guided lessons with Buddy, practice, and a 3D world to explore.</p></div></li>
+      <li class="rv" style="--d:.1s"><img src="assets/teacher.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Teachers</h3><p>Curriculum-aligned weekly schemes, worksheets and supporting materials for primary classes.</p></div></li>
+      <li class="rv"><img src="assets/parent.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Parents</h3><p>A place to support their child's learning.</p></div></li>
+      <li class="rv" style="--d:.1s"><img src="assets/principal.webp" width="240" height="240" loading="lazy" alt=""><div><h3>Principals <span class="soon">Coming soon</span></h3><p>Their own way into the app, for the whole school.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="vision" id="vision">
+  <div class="wrap">
+    <div class="top">
+      <h2 class="rv">Our vision: national access at no direct cost to families or schools</h2>
+      <p class="rv" style="--d:.1s">Belize Learning Hub is an independently developed commercial educational platform. The proposed business model is a paid national licensing agreement with the Government of Belize.</p>
+    </div>
+    <div class="flow">
+      <div class="node rv"><h3>Government of Belize</h3><p>Would pay for one national license.</p></div>
+      <div class="pipe" aria-hidden="true"></div>
+      <div class="node mid rv" style="--d:.15s"><h3>Belize Learning Hub</h3><p>Would serve the whole country.</p></div>
+      <div class="pipe" aria-hidden="true"></div>
+      <div class="node rv" style="--d:.3s"><h3>Schools, teachers, parents and students</h3><p>Would use it at no direct cost.</p></div>
+    </div>
+    <p class="note rv">This is a proposal. The agreement has not yet been secured.</p>
+  </div>
+</section>
+
+<section class="founder" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Dalton Ramirez, founder</h2>
+      <p>PhD student in Digital Learning and Education at the National Taiwan University of Science and Technology (NTUST), Taiwan.</p>
+    </div>
+    <div class="mail rv" style="--d:.1s">
+      <p>For educational partnerships, licensing and demonstrations:</p>
+      <a class="addr" href="mailto:belizelearninghub@gmail.com">belizelearninghub@gmail.com</a>
+      <div class="acts"><a class="btn" href="mailto:belizelearninghub@gmail.com?subject=Belize%20Learning%20Hub">Write an email</a><button class="btn quiet" id="copy" type="button">Copy address</button></div>
+      <p id="copied" role="status"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><strong>Belize Learning Hub</strong><span>Independently developed educational platform, currently under development. © 2026 Dalton Ramirez</span></div></footer>
+
+<dialog id="big" aria-label="Large picture"><div class="pan"><img alt=""></div><button class="btn" type="button">Close</button></dialog>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // header line
+  var head=$('header'); function stuck(){head.classList.toggle('stuck',scrollY>8)} addEventListener('scroll',stuck,{passive:true}); stuck();
+
+  // entrances
+  var rv=$$('.rv');
+  if(!('IntersectionObserver' in window)||calm) rv.forEach(function(e){e.classList.add('in')});
+  else { var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}); rv.forEach(function(e){io.observe(e)}) }
+
+  // Buddy: the ring shows the part of the screen each step talks about
+  var ring=$('#ring'), list=$('#steps'), bs=$$('button',list), now=0, timer=0, seen=false, taken=false;
+  function go(i){ now=i; bs.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});
+    var r=bs[i].dataset.r.split(' '); ['--x','--y','--w','--h'].forEach(function(p,k){ring.style.setProperty(p,r[k]+'%')}) }
+  function run(){ clearInterval(timer); timer=0; var on=seen&&!taken&&!calm&&!document.hidden; list.classList.toggle('auto',on); if(on) timer=setInterval(function(){go((now+1)%bs.length)},4200) }
+  bs.forEach(function(b,i){b.addEventListener('click',function(){taken=true;run();go(i)})}); go(0);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){seen=e[0].isIntersecting;run()},{threshold:.2}).observe(list);
+  document.addEventListener('visibilitychange',run);
+
+  // bubbles
+  var reef=$('#discover');
+  if(!calm) for(var i=0;i<12;i++){ var b=document.createElement('span'), s=6+(i*7)%19; b.className='bubble'; b.setAttribute('aria-hidden','true');
+    b.style.cssText='left:'+((i*37+9)%96)+'%;width:'+s+'px;height:'+s+'px;--rise:'+(700+(i*131)%500)+'px;animation-duration:'+(11+(i*5)%9)+'s;animation-delay:-'+(i*2.3)+'s'; reef.appendChild(b) }
+
+  // the fish that spell BELIZE
+  var L={B:['11110','10001','10001','11110','10001','10001','11110'],E:['11111','10000','10000','11110','10000','10000','11111'],L:['10000','10000','10000','10000','10000','10000','11111'],I:['1','1','1','1','1','1','1'],Z:['11111','00001','00010','00100','01000','10000','11111']};
+  var pts=[],cx=0; 'BELIZE'.split('').forEach(function(c){var g=L[c];g.forEach(function(r,y){r.split('').forEach(function(v,x){if(v==='1')pts.push([cx+x,y])})});cx+=g[0].length+1.3}); var cols=cx-1.3;
+  var cv=$('#fish'), g=cv.getContext('2d'), W=0,H=0,cell=0,ox=0,oy=0, mouse=null, formed=false, raf=0, last=0, clock=0, live=false;
+  var fish=pts.map(function(p,i){return{p:p,x:0,y:0,vx:0,vy:0,ph:(i*1.7)%6.28,lag:(i*0.618%1)*1.1,dir:1}});
+  function size(){ var d=Math.min(devicePixelRatio||1,2), r=cv.getBoundingClientRect(), first=!W, ow=W; W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+    cell=Math.min(Math.min(W*.88,1150)/cols,H*.86/7); ox=(W-(cols-1)*cell)/2; oy=(H-6*cell)/2;
+    fish.forEach(function(f,i){ if(calm||formed&&ow!==W){f.x=ox+f.p[0]*cell;f.y=oy+f.p[1]*cell;f.vx=f.vy=0} else if(first){f.x=-40-(i*53%Math.max(260,W*.5));f.y=H*(.15+.7*((i*.377)%1))} }) }
+  function draw(f){ var l=cell*.47, w=Math.sin(clock*7+f.ph)*.3; g.save(); g.translate(f.x,f.y); g.rotate(Math.atan2(f.vy,Math.abs(f.vx)+60)*f.dir); g.scale(f.dir,1);
+    g.fillStyle='#ffc93c'; g.beginPath(); g.ellipse(l*.12,0,l*.78,l*.38,0,0,7); g.fill();
+    g.beginPath(); g.moveTo(-l*.5,0); g.lineTo(-l*1.02,-l*.36+w*l*.5); g.lineTo(-l*.86,w*l*.4); g.lineTo(-l*1.02,l*.36+w*l*.5); g.closePath(); g.fill();
+    g.fillStyle='#062f47'; g.beginPath(); g.arc(l*.55,-l*.08,Math.max(.8,l*.08),0,7); g.fill(); g.restore() }
+  function paint(){ g.clearRect(0,0,W,H); fish.forEach(draw) }
+  function tick(t){ raf=0; if(!live) return; var dt=Math.min(.04,(t-last)/1000||.016); last=t; clock+=dt;
+    fish.forEach(function(f){ if(clock<f.lag) return; var tx=ox+f.p[0]*cell+Math.sin(clock*1.3+f.ph)*cell*.07, ty=oy+f.p[1]*cell+Math.cos(clock*1.6+f.ph)*cell*.08;
+      var ax=(tx-f.x)*11-f.vx*5.2, ay=(ty-f.y)*11-f.vy*5.2+Math.sin(clock*3+f.ph)*Math.min(60,Math.abs(tx-f.x)*.3);
+      if(mouse){ var dx=f.x-mouse[0],dy=f.y-mouse[1],q=dx*dx+dy*dy,R=cell*3.2; if(q<R*R){var k=Math.sqrt(q)||1,p=(1-k/R)*2600;ax+=dx/k*p;ay+=dy/k*p} }
+      f.vx+=ax*dt; f.vy+=ay*dt; f.x+=f.vx*dt; f.y+=f.vy*dt; if(f.vx<-45)f.dir=-1; else if(f.vx>-12)f.dir=1 });
+    if(clock>5) formed=true; paint(); raf=requestAnimationFrame(tick) }
+  function wake(on){ live=on&&!document.hidden; if(live&&!raf&&!calm){last=performance.now();raf=requestAnimationFrame(tick)} }
+  size(); paint(); var inView=false;
+  addEventListener('resize',function(){ if(Math.abs(cv.getBoundingClientRect().width-W)>1||Math.abs(cv.getBoundingClientRect().height-H)>1){size();paint()} });
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){inView=e[0].isIntersecting;wake(inView)},{threshold:.25}).observe(cv); else {inView=true;wake(true)}
+  document.addEventListener('visibilitychange',function(){wake(inView)});
+  cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mouse=[e.clientX-r.left,e.clientY-r.top]});
+  cv.addEventListener('pointerdown',function(e){var r=cv.getBoundingClientRect();mouse=[e.clientX-r.left,e.clientY-r.top];setTimeout(function(){mouse=null},700)});
+  cv.addEventListener('pointerleave',function(){mouse=null});
+
+  // large picture
+  var big=$('#big'), bi=$('img',big);
+  $$('.shot').forEach(function(b){b.addEventListener('click',function(){ bi.src=b.dataset.full; bi.alt=$('img',b).alt; if(big.showModal) big.showModal(); else location.href=b.dataset.full })});
+  big.addEventListener('click',function(e){ if(e.target!==bi) big.close() });
+
+  // copy the address
+  $('#copy').addEventListener('click',function(){ var a='belizelearninghub@gmail.com', say=function(t){$('#copied').textContent=t}, no=function(){say('Copying did not work here. The address is '+a)};
+    if(navigator.clipboard) navigator.clipboard.writeText(a).then(function(){say('Address copied.')},no); else no() });
+})();
+</script>
+</body>
+</html>
