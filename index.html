@@ -378,7 +378,7 @@ dialog .btn{position:fixed;right:16px;top:16px;background:#fff;color:var(--deep)
 
   // large picture
   var big=$('#big'), bi=$('img',big);
-  $$('.shot').forEach(function(b){b.addEventListener('click',function(){ bi.src=b.dataset.full; bi.alt=$('img',b).alt; if(big.showModal) big.showModal(); else location.href=b.dataset.full })});
+  $$('.shot').forEach(function(b){b.addEventListener('click',function(){ var im=$('img',b), full=new Image(); bi.src=im.currentSrc||im.src; bi.alt=im.alt; full.onload=function(){if(bi.alt===im.alt) bi.src=full.src}; full.src=b.dataset.full; if(big.showModal) big.showModal(); else location.href=b.dataset.full })});
   big.addEventListener('click',function(e){ if(e.target!==bi) big.close() });
 
   // copy the address
